@@ -12,7 +12,7 @@ DST="$(cd "$1" && pwd)"
 DIRS=(
     "device/motorola/bangkk"
     "device/motorola/sm6375-common"
-    "device/motorola/bangkk-kernel"
+    "kernel/motorola/bangkk"
     "vendor/motorola/bangkk"
     "vendor/motorola/sm6375-common"
     "hardware/qcom-caf/common"

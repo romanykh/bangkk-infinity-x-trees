@@ -7,7 +7,7 @@ DEVICE_PATH := device/motorola/bangkk
 
 # Kernel: the shared sm6375 6.1 Image and base DTB, with the bangkk DTBO and
 # board modules.
-KERNEL_PREBUILT_PATH := device/motorola/bangkk-kernel/6.1
+KERNEL_PREBUILT_PATH := kernel/motorola/bangkk/6.1
 
 # Inherit from motorola sm6375-common
 include device/motorola/sm6375-common/BoardConfigCommon.mk
