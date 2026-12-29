@@ -1,0 +1,2 @@
+# Allow the module-signature lookup to search the loader's inherited keyring.
+allow kernel vendor_modprobe:key search;
