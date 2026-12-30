@@ -14,7 +14,7 @@ $(call inherit-product, device/motorola/bangkk/device.mk)
 $(call inherit-product, vendor/infinity/config/common_full_phone.mk)
 
 # Infinity X flags
-INFINITY_MAINTAINER := "romanykh"
+INFINITY_MAINTAINER := "Romanykh"
 TARGET_HAS_UDFPS := true
 WITH_GAPPS := true
 TARGET_BOOT_ANIMATION_RES := 1080

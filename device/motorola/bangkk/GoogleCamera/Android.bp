@@ -1,0 +1,33 @@
+genrule {
+    name: "GoogleCamera_apk",
+    srcs: ["GoogleCamera.apk.part*"],
+    out: ["GoogleCamera.apk"],
+    cmd: "cat $(in) > $(out)",
+}
+
+prebuilt_etc {
+    name: "GoogleCamera",
+    src: ":GoogleCamera_apk",
+    filename: "GoogleCamera.apk",
+    relative_install_path: "GoogleCamera",
+    product_specific: true,
+    required: [
+        "GoogleCamera_install.sh",
+        "GoogleCamera.rc",
+    ],
+}
+
+prebuilt_etc {
+    name: "GoogleCamera_install.sh",
+    src: "install.sh",
+    filename: "install.sh",
+    relative_install_path: "GoogleCamera",
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "GoogleCamera.rc",
+    src: "GoogleCamera.rc",
+    relative_install_path: "init",
+    product_specific: true,
+}

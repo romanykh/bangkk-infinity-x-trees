@@ -1,0 +1,19 @@
+diff --git a/core/java/android/view/WindowInsets.java b/core/java/android/view/WindowInsets.java
+index bb16de7ad..1742dbf9f 100644
+--- a/core/java/android/view/WindowInsets.java
++++ b/core/java/android/view/WindowInsets.java
+@@ -420,6 +420,14 @@ public final class WindowInsets {
+      *         visible on screen.
+      */
+     public boolean isVisible(@InsetsType int typeMask) {
++        if ((typeMask & Type.NAVIGATION_BARS) != 0
++                && "com.google.android.apps.wallpaper".equals(
++                        android.app.ActivityThread.currentPackageName())) {
++            final Insets navInsets = getInsets(Type.NAVIGATION_BARS);
++            if (navInsets.bottom == 0 && navInsets.left == 0 && navInsets.right == 0) {
++                return false;
++            }
++        }
+         for (@InsetsType int type : TYPES) {
+             if ((typeMask & type) == 0) {
+                 continue;
